@@ -2,15 +2,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "devCommand": "npm run dev:full",
-  "env": {
-    "VITE_MONGODB_URI": "@vite_mongodb_uri",
-    "VITE_API_URL": "https://$VERCEL_PROJECT_NAME.vercel.app",
-    "JWT_SECRET": "@jwt_secret",
-    "VITE_DB_NAME": "sunflix"
-  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    }
+  ],
   "functions": {
     "api/index.js": {
-      "memory": 512,
+      "memory": 1024,
       "maxDuration": 60
     }
   }
